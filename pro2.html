@@ -1,0 +1,210 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Verification</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            width: 380px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4b5fc5;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        .details {
+            background: #f0f4ff;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Student Verification</h2>
+
+        <p class="subtitle">
+            Enter your details to verify your identity
+        </p>
+
+        <form id="verificationForm">
+
+            <label>Student ID</label>
+            <input type="text" id="studentId"
+                   placeholder="Enter Student ID" required>
+
+            <label>Student Name</label>
+            <input type="text" id="studentName"
+                   placeholder="Enter Student Name" required>
+
+            <label>Date of Birth</label>
+            <input type="date" id="dob" required>
+
+            <button type="submit">Verify Student</button>
+
+        </form>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        // Sample student database
+        const students = [
+            {
+                id: "ECE101",
+                name: "Arun",
+                dob: "2007-05-15",
+                department: "ECE",
+                year: "First Year"
+            },
+            {
+                id: "ECE102",
+                name: "Kumar",
+                dob: "2007-08-20",
+                department: "ECE",
+                year: "First Year"
+            }
+        ];
+
+        document.getElementById("verificationForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const id = document.getElementById("studentId")
+                .value.trim().toUpperCase();
+
+            const name = document.getElementById("studentName")
+                .value.trim().toLowerCase();
+
+            const dob = document.getElementById("dob").value;
+
+            const result = document.getElementById("result");
+
+            // Check student details
+            const student = students.find(function(s) {
+                return s.id === id &&
+                       s.name.toLowerCase() === name &&
+                       s.dob === dob;
+            });
+
+            if (student) {
+
+                result.innerHTML = `
+                    <p class="success">
+                        Student Verified Successfully!
+                    </p>
+
+                    <div class="details">
+                        <h3>Student Details</h3>
+                        <p><b>ID:</b> ${student.id}</p>
+                        <p><b>Name:</b> ${student.name}</p>
+                        <p><b>Department:</b> ${student.department}</p>
+                        <p><b>Year:</b> ${student.year}</p>
+                    </div>
+                `;
+
+            } else {
+
+                result.innerHTML = `
+                    <p class="error">
+                        Verification Failed!
+                    </p>
+                    <p>Invalid student details. Please try again.</p>
+                `;
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
+
+  
